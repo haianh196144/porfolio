@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Hành trình Dự án</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: linear-gradient(135deg, #0B192C 0%, #1E3E62 100%); color: #E2F1E7; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; position: relative; }
+        #snow-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        nav { background-color: rgba(11, 25, 44, 0.85); backdrop-filter: blur(10px); display: flex; justify-content: space-between; align-items: center; padding: 20px 10%; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid rgba(0, 238, 255, 0.2); }
+        .logo { font-size: 24px; font-weight: bold; color: #00EEFF; text-transform: uppercase; letter-spacing: 2px; text-shadow: 0 0 10px rgba(0, 238, 255, 0.5); }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { color: #E2F1E7; text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #00EEFF; text-shadow: 0 0 8px rgba(0, 238, 255, 0.6); }
+        main { flex: 1; padding: 50px 10%; z-index: 2; }
+        
+        .title-section { text-align: center; margin-bottom: 40px; }
+        .title-section h1 { font-size: 36px; color: #E2F1E7; }
+        .title-section h1 span { color: #00EEFF; text-shadow: 0 0 15px rgba(0,238,255,0.4); }
+        .title-section p { color: rgba(226, 241, 231, 0.7); margin-top: 10px; }
+
+        .mountains-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .mountain-card {
+            background: rgba(30, 62, 98, 0.4);
+            border: 1px solid rgba(0, 238, 255, 0.2);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        .mountain-card:hover {
+            transform: translateY(-10px);
+            border-color: #00EEFF;
+            box-shadow: 0 10px 25px rgba(0, 238, 255, 0.3);
+        }
+        .mountain-icon { font-size: 60px; margin-bottom: 15px; display: inline-block; filter: drop-shadow(0 0 10px rgba(0,238,255,0.3)); }
+        .mountain-card h3 { color: #00EEFF; margin-bottom: 12px; font-size: 20px; }
+        .mountain-card p { font-size: 14px; color: rgba(226, 241, 231, 0.8); margin-bottom: 20px; line-height: 1.5; }
+        .btn-view { background: transparent; border: 1px solid #00EEFF; color: #00EEFF; padding: 10px 22px; border-radius: 25px; font-weight: 600; cursor: pointer; transition: 0.3s; }
+        .mountain-card:hover .btn-view { background: #00EEFF; color: #0B192C; box-shadow: 0 0 15px rgba(0,238,255,0.5); }
+
+        /* Modal Popup */
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(11, 25, 44, 0.85); backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: 0.4s ease; z-index: 1000; }
+        .modal.active { opacity: 1; pointer-events: auto; }
+        .modal-content { background: #1E3E62; width: 80%; height: 85%; border-radius: 20px; border: 2px solid #00EEFF; padding: 25px; position: relative; display: flex; flex-direction: column; box-shadow: 0 0 40px rgba(0,238,255,0.4); }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 30px; color: #E2F1E7; cursor: pointer; transition: 0.3s; }
+        .close-modal:hover { color: #00EEFF; }
+        .modal-title { color: #00EEFF; margin-bottom: 15px; font-size: 22px; font-weight: bold; }
+        .modal-iframe { width: 100%; flex: 1; border-radius: 10px; border: none; background: #fff; }
+
+        footer { background-color: #0B192C; border-top: 1px solid rgba(0, 238, 255, 0.2); padding: 40px 10%; text-align: center; z-index: 2; margin-top: 50px; }
+        .footer-content h2 { color: #00EEFF; margin-bottom: 20px; font-size: 22px; }
+        .contact-info { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-bottom: 20px; }
+        .contact-item { font-size: 16px; color: #E2F1E7; }
+        .contact-item span { color: #00EEFF; font-weight: bold; }
+        .copyright { font-size: 14px; color: rgba(226, 241, 231, 0.5); }
+        .page-transition { position: fixed; top: 0; left: -120%; width: 100%; height: 100%; background: radial-gradient(circle, rgba(0,238,255,0.2) 0%, rgba(11,25,44,0.95) 70%); display: flex; justify-content: center; align-items: center; z-index: 9999; pointer-events: none; }
+        .big-snowflake { font-size: 30vw; color: #00EEFF; text-shadow: 0 0 50px rgba(0, 238, 255, 0.8); animation: rotateSnow 4s linear infinite; }
+        @keyframes rotateSnow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .transition-active { animation: swipeAcross 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards; }
+        @keyframes swipeAcross { 0% { left: -120%; } 50% { left: 0%; } 100% { left: 120%; } }
+    </style>
+</head>
+<body>
+
+    <canvas id="snow-canvas"></canvas>
+
+    <div class="page-transition" id="transition-overlay">
+        <div class="big-snowflake">❄</div>
+    </div>
+
+    <nav>
+        <div class="logo">CLIMBER</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="transition-link">Trang chủ</a></li>
+            <li><a href="projects.html" class="active">Hành trình Dự án</a></li>
+            <li><a href="summary.html" class="transition-link">Tổng kết</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="title-section">
+            <h1>Hành Trình Vượt <span>6 Ngọn Núi</span></h1>
+            <p>Bấm vào từng ngọn núi để hiển thị trực tiếp báo cáo minh chứng PDF tương ứng</p>
+        </div>
+
+        <div class="mountains-grid">
+            <div class="mountain-card" onclick="openPdfModal('Thư mục & tệp tin', 'Baitap1_NguyenHaiAnh_25020457.pdf')">
+                <div class="mountain-icon">🏔️</div>
+                <h3>1. Thư mục & tệp tin</h3>
+                <p>Chi tiết các bước thao tác sắp xếp, quản trị cấu trúc tệp tin hệ thống dữ liệu số cá nhân.</p>
+                <button class="btn-view">⚙ Xem báo cáo</button>
+            </div>
+
+            <div class="mountain-card" onclick="openPdfModal('Tìm kiếm học thuật', 'Baitap2_NguyenHaiAnh_25020457.pdf')">
+                <div class="mountain-icon">🏔️</div>
+                <h3>2. Tìm kiếm học thuật</h3>
+                <p>Khảo sát luận văn, lựa chọn tài liệu nghiên cứu và đánh giá tính tin cậy của dữ liệu học thuật.</p>
+                <button class="btn-view">⚙ Xem báo cáo</button>
+            </div>
+
+            <div class="mountain-card" onclick="openPdfModal('Kỹ thuật prompt AI', 'Baitap3_NguyenHaiAnh_25020457.pdf')">
+                <div class="mountain-icon">🏔️</div>
+                <h3>3. Kỹ thuật prompt AI</h3>
+                <p>Xây dựng các phiên bản cấu trúc câu lệnh khắt khe nhằm tối đa hiệu suất xử lý thông tin học tập.</p>
+                <button class="btn-view">⚙ Xem báo cáo</button>
+            </div>
+
+            <div class="mountain-card" onclick="openPdfModal('Hợp tác trực tuyến', 'Baitap4_NguyenHaiAnh_25020457.pdf')">
+                <div class="mountain-icon">🏔️</div>
+                <h3>4. Hợp tác trực tuyến</h3>
+                <p>Ứng dụng hệ sinh thái lưu trữ đám mây để tối ưu hóa tiến trình phối hợp làm việc nhóm.</p>
+                <button class="btn-view">⚙ Xem báo cáo</button>
+            </div>
+
+            <div class="mountain-card" onclick="openPdfModal('Sáng tạo với AI', 'Baitap5_NguyenHaiAnh_25020457.pdf')">
+                <div class="mountain-icon">🏔️</div>
+                <h3>5. Sáng tạo với AI</h3>
+                <p>Quy trình phối hợp kịch bản văn bản thô kết hợp công cụ tạo hình ảnh đa phương tiện trực quan.</p>
+                <button class="btn-view">⚙ Xem báo cáo</button>
+            </div>
+
+            <div class="mountain-card" onclick="openPdfModal('AI có trách nhiệm', 'Baitap6_NguyenHaiAnh_25020457.pdf')">
+                <div class="mountain-icon">🏔️</div>
+                <h3>6. AI có trách nhiệm</h3>
+                <p>Đảm bảo tính trung thực học thuật, phòng chống rủi ro ảo giác đạo đức khi làm việc với AI.</p>
+                <button class="btn-view">⚙ Xem báo cáo</button>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal" id="pdfModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closePdfModal()">&times;</span>
+            <div class="modal-title" id="modalTitle">Tên ngọn núi</div>
+            <iframe src="" class="modal-iframe" id="modalIframe"></iframe>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <h2>LIÊN HỆ VỚI MÌNH</h2>
+            <div class="contact-info">
+                <div class="contact-item">📧 Email: <span>25020457@vnu.edu.vn</span></div>
+                <div class="contact-item">🏢 Địa chỉ: <span>Đại học Công nghệ, ĐHQGHN</span></div>
+            </div>
+            <hr style="border: 0; border-top: 1px solid rgba(0, 238, 255, 0.1); margin-bottom: 20px;">
+            <p class="copyright">© 2026 Nguyễn Hải Anh - K70 UET. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const modal = document.getElementById('pdfModal');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalIframe = document.getElementById('modalIframe');
+
+        function openPdfModal(title, pdfPath) {
+            modalTitle.innerText = "Tài liệu minh chứng: Ngọn núi " + title;
+            modalIframe.src = pdfPath;
+            modal.classList.add('active');
+        }
+
+        function closePdfModal() {
+            modal.classList.remove('active');
+            modalIframe.src = "";
+        }
+
+        modal.addEventListener('click', function(e) { if (e.target === modal) closePdfModal(); });
+
+        // Hiệu ứng tuyết rơi & chuyển trang giữ nguyên tính đồng bộ
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+        window.addEventListener('resize', () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; });
+        const numFlakes = 120;
+        const flakes = Array.from({ length: numFlakes }, () => ({ x: Math.random() * width, y: Math.random() * height, r: Math.random() * 3 + 1, d: Math.random() * numFlakes, speed: Math.random() * 1.5 + 0.5 }));
+        function drawSnow() { ctx.clearRect(0, 0, width, height); ctx.fillStyle = 'rgba(255, 255, 255, 0.8)'; ctx.beginPath(); for (let i = 0; i < numFlakes; i++) { const f = flakes[i]; ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true); f.y += f.speed; f.x += Math.sin(f.d / 10) * 0.5; if (f.y > height) { flakes[i] = { x: Math.random() * width, y: 0, r: f.r, d: f.d, speed: f.speed }; } } ctx.fill(); requestAnimationFrame(drawSnow); }
+        drawSnow();
+
+        document.querySelectorAll('.transition-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetUrl = this.href;
+                document.getElementById('transition-overlay').classList.add('transition-active');
+                setTimeout(() => { window.location.href = targetUrl; }, 600);
+            });
+        });
+    </script>
+</body>
+</html>

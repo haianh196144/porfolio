@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Trang Chủ</title>
+    <style>
+        /* ===== CSS GAM MÀU NÚI TUYẾT ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background: linear-gradient(135deg, #0B192C 0%, #1E3E62 100%);
+            color: #E2F1E7;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        nav {
+            background-color: rgba(11, 25, 44, 0.85);
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 10%;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            border-bottom: 1px solid rgba(0, 238, 255, 0.2);
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #00EEFF;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(0, 238, 255, 0.5);
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        .nav-links a {
+            color: #E2F1E7;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #00EEFF;
+            text-shadow: 0 0 8px rgba(0, 238, 255, 0.6);
+        }
+        main {
+            flex: 1;
+            padding: 50px 10%;
+            z-index: 2;
+        }
+        .profile-container {
+            display: flex;
+            gap: 40px;
+            align-items: stretch;
+            margin-top: 30px;
+        }
+        .profile-left {
+            flex: 1;
+            text-align: center;
+            background: rgba(30, 62, 98, 0.4);
+            padding: 40px 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 238, 255, 0.2);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .profile-img {
+            width: 220px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 3px solid #00EEFF;
+            box-shadow: 0 0 20px rgba(0, 238, 255, 0.4);
+            margin-bottom: 25px;
+        }
+        .profile-info h1 {
+            color: #00EEFF;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+        .profile-info p {
+            margin-bottom: 10px;
+            font-size: 16px;
+            color: rgba(226, 241, 231, 0.9);
+        }
+        .profile-right {
+            flex: 1.5;
+            background: rgba(11, 25, 44, 0.6);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 238, 255, 0.3);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        .profile-text-content h2 {
+            color: #00EEFF;
+            font-size: 24px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid rgba(0, 238, 255, 0.2);
+            padding-bottom: 10px;
+        }
+        .profile-text-content p {
+            font-size: 17px;
+            line-height: 1.8;
+            color: #E2F1E7;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+        /* ===== PHẦN CONTACT Ở DƯỚI CÙNG (LINK 1) ===== */
+        footer {
+            background-color: #0B192C;
+            border-top: 1px solid rgba(0, 238, 255, 0.2);
+            padding: 40px 10%;
+            text-align: center;
+            z-index: 2;
+            margin-top: 60px;
+        }
+        .footer-content h2 {
+            color: #00EEFF;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        .contact-item {
+            font-size: 16px;
+            color: #E2F1E7;
+        }
+        .contact-item span {
+            color: #00EEFF;
+            font-weight: bold;
+        }
+        .copyright {
+            font-size: 14px;
+            color: rgba(226, 241, 231, 0.5);
+        }
+        /* ===== HIỆU ỨNG CHUYỂN TRANG BÔNG TUYẾT TO ===== */
+        .page-transition {
+            position: fixed;
+            top: 0; left: -120%; width: 100%; height: 100%;
+            background: radial-gradient(circle, rgba(0,238,255,0.2) 0%, rgba(11,25,44,0.95) 70%);
+            display: flex; justify-content: center; align-items: center;
+            z-index: 9999; pointer-events: none;
+        }
+        .big-snowflake {
+            font-size: 30vw; color: #00EEFF;
+            text-shadow: 0 0 50px rgba(0, 238, 255, 0.8);
+            animation: rotateSnow 4s linear infinite;
+        }
+        @keyframes rotateSnow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .transition-active { animation: swipeAcross 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards; }
+        @keyframes swipeAcross { 0% { left: -120%; } 50% { left: 0%; } 100% { left: 120%; } }
+    </style>
+</head>
+<body>
+
+    <canvas id="snow-canvas"></canvas>
+
+    <div class="page-transition" id="transition-overlay">
+        <div class="big-snowflake">❄</div>
+    </div>
+
+    <nav>
+        <div class="logo">CLIMBER</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Trang chủ</a></li>
+            <li><a href="projects.html" class="transition-link">Hành trình Dự án</a></li>
+            <li><a href="summary.html" class="transition-link">Tổng kết</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="profile-container">
+            <div class="profile-left">
+                <img src="image_d773df.jpg" alt="Nguyễn Hải Anh" class="profile-img">
+                <div class="profile-info">
+                    <h1>Nguyễn Hải Anh</h1>
+                    <p><strong>MSSV:</strong> 25020457</p>
+                    <p><strong>Ngành:</strong> Kỹ thuật máy tính</p>
+                    <p><strong>Trường:</strong> ĐH Công nghệ - ĐHQGHN</p>
+                </div>
+            </div>
+
+            <div class="profile-right">
+                <div class="profile-text-content">
+                    <h2>Giới Thiệu Bản Thân</h2>
+                    <p>Xin chào! Mình là <strong>Nguyễn Hải Anh</strong>, hiện đang là sinh viên khóa K70 thuộc khoa Điện tử viễn thông / Công nghệ thông tin - Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội (UET).</p>
+                    <p>Sở thích của mình là code, chơi game và khám phá công nghệ mới.</p>
+                    <p>Mục tiêu cốt lõi của mình khi xây dựng không gian Portfolio số này là thiết lập một "trạm lưu trữ" toàn bộ sản phẩm cá nhân, báo cáo thực hành học thuật trong suốt quá trình rèn luyện môn học. Đồng thời, đây cũng là cơ hội tuyệt vời để mình thực hành nâng cấp bộ kỹ năng số, làm chủ các công cụ hỗ trợ thông minh để sẵn sàng chinh phục các dự án phần mềm/phần cứng quy mô lớn hơn trong tương lai định hướng nghề nghiệp.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <h2>LIÊN HỆ VỚI MÌNH</h2>
+            <div class="contact-info">
+                <div class="contact-item">📧 Email: <span>25020457@vnu.edu.vn</span></div>
+                <div class="contact-item">🏢 Địa chỉ: <span>Đại học Công nghệ, ĐHQGHN</span></div>
+            </div>
+            <hr style="border: 0; border-top: 1px solid rgba(0, 238, 255, 0.1); margin-bottom: 20px;">
+            <p class="copyright">© 2026 Nguyễn Hải Anh - K70 UET. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tuyết rơi nền
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+        window.addEventListener('resize', () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; });
+        const numFlakes = 120;
+        const flakes = Array.from({ length: numFlakes }, () => ({ x: Math.random() * width, y: Math.random() * height, r: Math.random() * 3 + 1, d: Math.random() * numFlakes, speed: Math.random() * 1.5 + 0.5 }));
+        function drawSnow() { ctx.clearRect(0, 0, width, height); ctx.fillStyle = 'rgba(255, 255, 255, 0.8)'; ctx.beginPath(); for (let i = 0; i < numFlakes; i++) { const f = flakes[i]; ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true); f.y += f.speed; f.x += Math.sin(f.d / 10) * 0.5; if (f.y > height) { flakes[i] = { x: Math.random() * width, y: 0, r: f.r, d: f.d, speed: f.speed }; } } ctx.fill(); requestAnimationFrame(drawSnow); }
+        drawSnow();
+
+        // Chuyển trang bông tuyết
+        document.querySelectorAll('.transition-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetUrl = this.href;
+                document.getElementById('transition-overlay').classList.add('transition-active');
+                setTimeout(() => { window.location.href = targetUrl; }, 600);
+            });
+        });
+    </script>
+</body>
+</html>

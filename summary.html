@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Tổng Kết Nhiệm Vụ</title>
+    <style>
+        /* Toàn bộ phần CSS cơ bản của Layout và Tuyết rơi */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: linear-gradient(135deg, #0B192C 0%, #1E3E62 100%); color: #E2F1E7; min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; position: relative; }
+        #snow-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        nav { background-color: rgba(11, 25, 44, 0.85); backdrop-filter: blur(10px); display: flex; justify-content: space-between; align-items: center; padding: 20px 10%; position: sticky; top: 0; z-index: 10; border-bottom: 1px solid rgba(0, 238, 255, 0.2); }
+        .logo { font-size: 24px; font-weight: bold; color: #00EEFF; text-transform: uppercase; letter-spacing: 2px; text-shadow: 0 0 10px rgba(0, 238, 255, 0.5); }
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a { color: #E2F1E7; text-decoration: none; font-weight: 600; transition: 0.3s; }
+        .nav-links a:hover, .nav-links a.active { color: #00EEFF; text-shadow: 0 0 8px rgba(0, 238, 255, 0.6); }
+        main { flex: 1; padding: 50px 15%; z-index: 2; }
+        
+        /* Box chứa nội dung văn bản tổng kết học thuật */
+        .summary-wrapper {
+            background: rgba(11, 25, 44, 0.6);
+            border: 1px solid rgba(0, 238, 255, 0.3);
+            border-radius: 25px;
+            padding: 45px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+        .main-headline {
+            color: #00EEFF;
+            font-size: 30px;
+            text-align: center;
+            margin-bottom: 35px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 0 15px rgba(0, 238, 255, 0.3);
+        }
+        .summary-section {
+            margin-bottom: 30px;
+        }
+        .summary-section h2 {
+            color: #00EEFF;
+            font-size: 20px;
+            margin-bottom: 12px;
+            border-left: 4px solid #00EEFF;
+            padding-left: 15px;
+        }
+        .summary-section p {
+            font-size: 16px;
+            line-height: 1.7;
+            color: rgba(226, 241, 231, 0.9);
+            text-align: justify;
+        }
+        .highlight-box {
+            background: rgba(0, 238, 255, 0.05);
+            border: 1px dashed rgba(0, 238, 255, 0.4);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 15px;
+        }
+
+        /* Footer & Animation định vị */
+        footer { background-color: #0B192C; border-top: 1px solid rgba(0, 238, 255, 0.2); padding: 40px 10%; text-align: center; z-index: 2; margin-top: 50px; }
+        .footer-content h2 { color: #00EEFF; margin-bottom: 20px; font-size: 22px; }
+        .contact-info { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; margin-bottom: 20px; }
+        .contact-item { font-size: 16px; color: #E2F1E7; }
+        .contact-item span { color: #00EEFF; font-weight: bold; }
+        .copyright { font-size: 14px; color: rgba(226, 241, 231, 0.5); }
+        .page-transition { position: fixed; top: 0; left: -120%; width: 100%; height: 100%; background: radial-gradient(circle, rgba(0,238,255,0.2) 0%, rgba(11,25,44,0.95) 70%); display: flex; justify-content: center; align-items: center; z-index: 9999; pointer-events: none; }
+        .big-snowflake { font-size: 30vw; color: #00EEFF; text-shadow: 0 0 50px rgba(0, 238, 255, 0.8); animation: rotateSnow 4s linear infinite; }
+        @keyframes rotateSnow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .transition-active { animation: swipeAcross 1.2s cubic-bezier(0.77, 0, 0.175, 1) forwards; }
+        @keyframes swipeAcross { 0% { left: -120%; } 50% { left: 0%; } 100% { left: 120%; } }
+    </style>
+</head>
+<body>
+
+    <canvas id="snow-canvas"></canvas>
+
+    <div class="page-transition" id="transition-overlay">
+        <div class="big-snowflake">❄</div>
+    </div>
+
+    <nav>
+        <div class="logo">CLIMBER</div>
+        <ul class="nav-links">
+            <li><a href="index.html" class="transition-link">Trang chủ</a></li>
+            <li><a href="projects.html" class="transition-link">Hành trình Dự án</a></li>
+            <li><a href="summary.html" class="active">Tổng kết</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="summary-wrapper">
+            <h1 class="main-headline">🏔️ TỔNG KẾT NHIỆM VỤ (SUMMIT REACHED)</h1>
+            
+            <div class="summary-section">
+                <h2>1. Trải nghiệm và Cảm nhận cá nhân</h2>
+                <p>Hành trình xây dựng Portfolio này đối với mình giống như một chuyến thám hiểm chinh phục ngọn núi tuyết khắc nghiệt. Từ những bỡ ngỡ ban đầu khi đối mặt với những "cơn bão tuyết" của lượng lớn công cụ AI và khái niệm công nghệ mới, mình đã dần thích nghi với độ cao, làm chủ được trang thiết bị và khí hậu. Việc chọn concept "Hành trình Leo Núi Tuyết" không chỉ là một sở thích cá nhân, mà còn là minh chứng cho việc học tập hoàn toàn có thể trở nên thú vị, mang đậm tinh thần kiên trì và dấu ấn sáng tạo.</p>
+            </div>
+
+            <div class="summary-section">
+                <h2>2. Trang bị Kiến thức & Kỹ năng (Bộ dụng cụ leo núi)</h2>
+                <p>Thông qua chuyến thám hiểm này, bộ kỹ năng sinh tồn trong không gian số của mình đã được nâng cấp rõ rệt giống như được trang bị những dụng cụ leo núi chuyên nghiệp nhấ:</p>
+                <div class="highlight-box">
+                    <p style="margin-bottom: 10px;">• <strong>Kỹ năng điều khiển AI (Prompt Engineering):</strong> Chuyển từ việc "hỏi gì đáp nấy" sang việc biết cách thiết lập bối cảnh, đóng vai và tạo ra các chuỗi lệnh phức tạp để ép AI trả về kết quả có chiều sâu.</p>
+                    <p style="margin-bottom: 10px;">• <strong>Tư duy hệ thống & Quản trị số:</strong> Biết cách tổ chức luồng công việc đa nền tảng và kiểm soát tính toàn vẹn của dữ liệu học thuật, thiết lập các trạm dừng chân trong suốt lộ trình.</p>
+                    <p>• <strong>Kỹ năng lập trình Web cơ bản:</strong> Áp dụng trực tiếp HTML/CSS để xây dựng giao diện vách băng, định hình đường leo để biến toàn bộ ý tưởng thiết kế độc bản thành sản phẩm thực tế.</p>
+                </div>
+            </div>
+
+            <div class="summary-section">
+                <h2>3. Điểm tâm đắc & Thách thức lớn nhất</h2>
+                <p><strong>Điểm tự hào nhất:</strong> Mình tự hào nhất về việc đã xây dựng được một hệ thống "Bản đồ Lộ trình Chinh phục" liền mạch, kết hợp giữa hình ảnh do AI tạo sinh và mã nguồn tự viết. Nó hoàn toàn phá vỡ khuôn mẫu của một báo cáo văn bản nhàm chán thông thường.</p>
+                <p style="margin-top: 10px;"><strong>Thách thức lớn nhất:</strong> Khó khăn kỹ thuật lớn nhất là xử lý tính tương thích của giao diện web. Khó khăn về nhận thức là việc phải đấu tranh để giữ vững Liêm chính học thuật – học cách sử dụng AI như một người bạn đồng hành kéo dây, hỗ trợ phản biện tư duy, thay vì để AI leo thay mình.</p>
+            </div>
+
+            <div class="summary-section">
+                <h2>4. Sự Trưởng Thành & Tầm Nhìn Tương Lai</h2>
+                <p>Nhìn lại toàn bộ hành trình từ chân núi lên đến đỉnh, sự trưởng thành lớn nhất của mình không nằm ở việc biết dùng bao nhiêu phần mềm, mà là sự thay đổi trong tư duy cốt lõi. Mình đã chuyển từ vị thế của một "người leo núi thụ động" đi theo dấu chân người khác sang một "trưởng đoàn thám hiểm chủ động" tự vạch ra lộ trình. Mình học được cách kiểm chứng thông tin, nhận diện hiện tượng "ảo giác" của AI, và thiết lập những ranh giới đạo đức rõ ràng khi làm việc với công nghệ tạo sinh.</p>
+                <p style="margin-top: 10px;">Những kỹ năng làm việc nhóm trực tuyến và tổ chức dữ liệu này sẽ là vũ khí đắc lực giúp mình cùng đồng đội vượt qua những "ngọn núi" quy mô lớn hơn ở các dự án phần mềm tương lai.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <h2>LIÊN HỆ VỚI MÌNH</h2>
+            <div class="contact-info">
+                <div class="contact-item">📧 Email: <span>25020457@vnu.edu.vn</span></div>
+                <div class="contact-item">🏢 Địa chỉ: <span>Đại học Công nghệ, ĐHQGHN</span></div>
+            </div>
+            <hr style="border: 0; border-top: 1px solid rgba(0, 238, 255, 0.1); margin-bottom: 20px;">
+            <p class="copyright">© 2026 Nguyễn Hải Anh - K70 UET. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Tuyết nền & Bông tuyết chuyển trang đồng bộ hệ thống
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+        window.addEventListener('resize', () => { width = canvas.width = window.innerWidth; height = canvas.height = window.innerHeight; });
+        const numFlakes = 120;
+        const flakes = Array.from({ length: numFlakes }, () => ({ x: Math.random() * width, y: Math.random() * height, r: Math.random() * 3 + 1, d: Math.random() * numFlakes, speed: Math.random() * 1.5 + 0.5 }));
+        function drawSnow() { ctx.clearRect(0, 0, width, height); ctx.fillStyle = 'rgba(255, 255, 255, 0.8)'; ctx.beginPath(); for (let i = 0; i < numFlakes; i++) { const f = flakes[i]; ctx.moveTo(f.x, f.y); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true); f.y += f.speed; f.x += Math.sin(f.d / 10) * 0.5; if (f.y > height) { flakes[i] = { x: Math.random() * width, y: 0, r: f.r, d: f.d, speed: f.speed }; } } ctx.fill(); requestAnimationFrame(drawSnow); }
+        drawSnow();
+
+        document.querySelectorAll('.transition-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetUrl = this.href;
+                document.getElementById('transition-overlay').classList.add('transition-active');
+                setTimeout(() => { window.location.href = targetUrl; }, 600);
+            });
+        });
+    </script>
+</body>
+</html>
